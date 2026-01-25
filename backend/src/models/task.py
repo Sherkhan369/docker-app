@@ -28,6 +28,17 @@ class TaskBase(SQLModel):
         description="Completion status",
         sa_column_kwargs={"comment": "Whether task is completed"},
     )
+    due_date: Optional[datetime] = Field(
+        default=None,
+        description="Due date for the task",
+        sa_column_kwargs={"comment": "Due date for the task (optional)"},
+    )
+    priority: str = Field(
+        default="medium",
+        max_length=20,
+        description="Task priority level",
+        sa_column_kwargs={"comment": "Task priority (low/medium/high)"},
+    )
 
 
 class TaskCreate(TaskBase):
@@ -42,6 +53,8 @@ class TaskUpdate(SQLModel):
     title: Optional[str] = Field(None, min_length=1, max_length=200)
     description: Optional[str] = Field(None, max_length=2000)
     is_complete: Optional[bool] = None
+    due_date: Optional[datetime] = None
+    priority: Optional[str] = Field(None, max_length=20)
 
 
 class Task(TaskBase, IDMixin, TimestampMixin, table=True):
