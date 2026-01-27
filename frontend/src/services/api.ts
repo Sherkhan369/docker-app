@@ -21,8 +21,75 @@ class ApiService {
     };
   }
 
-  private async handleResponse<T>(response: Response): Promise<T> {
+  private async handleResponse<T>(response: Response, originalRequest: {method: string, url: string, body?: any}): Promise<T> {
     if (!response.ok) {
+      // If we get a 401, try to refresh the token first
+      if (response.status === 401) {
+        // Attempt to refresh the token
+        const refreshToken = typeof window !== 'undefined' ? localStorage.getItem('refresh_token') : null;
+        if (refreshToken) {
+          try {
+            const refreshResponse = await fetch(`${API_BASE_URL}/api/v1/auth/refresh`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${refreshToken}`,
+              },
+            });
+
+            if (refreshResponse.ok) {
+              const refreshData = await refreshResponse.json();
+
+              // Store the new tokens
+              if (typeof window !== 'undefined') {
+                localStorage.setItem('access_token', refreshData.access_token);
+                if (refreshData.refresh_token) {
+                  localStorage.setItem('refresh_token', refreshData.refresh_token);
+                }
+
+                // Dispatch a custom event to notify all listeners about the auth change
+                window.dispatchEvent(new CustomEvent('authChanged'));
+              }
+
+              // Retry the original request with the new token
+              const retryResponse = await fetch(originalRequest.url, {
+                method: originalRequest.method,
+                headers: {
+                  'Content-Type': 'application/json',
+                  'Authorization': `Bearer ${refreshData.access_token}`,
+                },
+                body: originalRequest.body ? JSON.stringify(originalRequest.body) : undefined
+              });
+
+              if (!retryResponse.ok) {
+                const errorBody = await retryResponse.text();
+                let errorData: any;
+                try {
+                  errorData = JSON.parse(errorBody);
+                } catch {
+                  errorData = {
+                    error: 'Request Error',
+                    message: `HTTP ${retryResponse.status}: ${retryResponse.statusText}`,
+                    status_code: retryResponse.status
+                  };
+                }
+                throw new Error(errorData.detail || errorData.message || `HTTP ${retryResponse.status}: Request failed`);
+              }
+
+              // Handle empty response for DELETE requests
+              if (retryResponse.status === 204) {
+                return undefined as unknown as T;
+              }
+
+              return retryResponse.json();
+            }
+          } catch (refreshError) {
+            console.error('Token refresh failed:', refreshError);
+            // If refresh fails, proceed with the original error
+          }
+        }
+      }
+
       const errorBody = await response.text();
       let errorData: any;
 
@@ -51,69 +118,83 @@ class ApiService {
 
   // Task API methods
   async getTasks(): Promise<Task[]> {
-    const response = await fetch(`${API_BASE_URL}/api/v1/tasks`, {
+    const url = `${API_BASE_URL}/api/v1/tasks`;
+    const options = {
       method: 'GET',
       headers: this.getAuthHeaders(),
-    });
+    };
+    const response = await fetch(url, options);
 
-    return this.handleResponse<Task[]>(response);
+    return this.handleResponse<Task[]>(response, {method: 'GET', url});
   }
 
   async createTask(taskData: CreateTaskData): Promise<Task> {
-    const response = await fetch(`${API_BASE_URL}/api/v1/tasks`, {
+    const url = `${API_BASE_URL}/api/v1/tasks`;
+    const options = {
       method: 'POST',
       headers: this.getAuthHeaders(),
       body: JSON.stringify(taskData),
-    });
+    };
+    const response = await fetch(url, options);
 
-    return this.handleResponse<Task>(response);
+    return this.handleResponse<Task>(response, {method: 'POST', url, body: taskData});
   }
 
   async updateTask(taskId: string, taskData: Partial<Task>): Promise<Task> {
-    const response = await fetch(`${API_BASE_URL}/api/v1/tasks/${taskId}`, {
+    const url = `${API_BASE_URL}/api/v1/tasks/${taskId}`;
+    const options = {
       method: 'PUT',
       headers: this.getAuthHeaders(),
       body: JSON.stringify(taskData),
-    });
+    };
+    const response = await fetch(url, options);
 
-    return this.handleResponse<Task>(response);
+    return this.handleResponse<Task>(response, {method: 'PUT', url, body: taskData});
   }
 
   async deleteTask(taskId: string): Promise<void> {
-    const response = await fetch(`${API_BASE_URL}/api/v1/tasks/${taskId}`, {
+    const url = `${API_BASE_URL}/api/v1/tasks/${taskId}`;
+    const options = {
       method: 'DELETE',
       headers: this.getAuthHeaders(),
-    });
+    };
+    const response = await fetch(url, options);
 
-    return this.handleResponse<void>(response);
+    return this.handleResponse<void>(response, {method: 'DELETE', url});
   }
 
   async toggleTaskCompletion(taskId: string): Promise<Task> {
-    const response = await fetch(`${API_BASE_URL}/api/v1/tasks/${taskId}/toggle`, {
+    const url = `${API_BASE_URL}/api/v1/tasks/${taskId}/toggle`;
+    const options = {
       method: 'PATCH',
       headers: this.getAuthHeaders(),
-    });
+    };
+    const response = await fetch(url, options);
 
-    return this.handleResponse<Task>(response);
+    return this.handleResponse<Task>(response, {method: 'PATCH', url});
   }
 
   // User API methods
   async getCurrentUser(): Promise<User> {
-    const response = await fetch(`${API_BASE_URL}/api/v1/auth/me`, {
+    const url = `${API_BASE_URL}/api/v1/auth/me`;
+    const options = {
       method: 'GET',
       headers: this.getAuthHeaders(),
-    });
+    };
+    const response = await fetch(url, options);
 
-    return this.handleResponse<User>(response);
+    return this.handleResponse<User>(response, {method: 'GET', url});
   }
 
   async getTaskStatistics(): Promise<any> {
-    const response = await fetch(`${API_BASE_URL}/api/v1/tasks/statistics`, {
+    const url = `${API_BASE_URL}/api/v1/tasks/statistics`;
+    const options = {
       method: 'GET',
       headers: this.getAuthHeaders(),
-    });
+    };
+    const response = await fetch(url, options);
 
-    return this.handleResponse<any>(response);
+    return this.handleResponse<any>(response, {method: 'GET', url});
   }
 }
 

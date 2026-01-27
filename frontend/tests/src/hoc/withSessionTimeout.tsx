@@ -2,7 +2,7 @@
 
 import { ReactNode, useEffect } from 'react';
 import { useSessionTimeout } from '@/hooks/useSessionTimeout';
-import { useAuth } from '@/lib/auth';
+import { useAuth } from '../../../src/lib/auth';
 
 interface WithSessionTimeoutProps {
   children: ReactNode;

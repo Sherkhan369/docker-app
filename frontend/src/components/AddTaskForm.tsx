@@ -53,10 +53,10 @@ export default function AddTaskForm({ onSuccess }: AddTaskFormProps) {
 
   if (isExpanded) {
     return (
-      <div className="bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-800/50 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-6 mb-6">
+      <div className="bg-card rounded-lg shadow border border-border p-6 mb-6">
         <form onSubmit={handleSubmit} className="space-y-5" role="form" aria-label="Add new task form">
           <div>
-            <label htmlFor="title" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+            <label htmlFor="title" className="block text-sm font-semibold text-foreground mb-2">
               Task Title
             </label>
             <input
@@ -65,7 +65,7 @@ export default function AddTaskForm({ onSuccess }: AddTaskFormProps) {
               name="title"
               value={formData.title}
               onChange={handleInputChange}
-              className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white transition duration-200"
+              className="w-full px-4 py-3 border border-input rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring bg-background text-foreground transition duration-fast"
               placeholder="Enter task title"
               required
               aria-required="true"
@@ -75,7 +75,7 @@ export default function AddTaskForm({ onSuccess }: AddTaskFormProps) {
           </div>
 
           <div>
-            <label htmlFor="description" className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+            <label htmlFor="description" className="block text-sm font-semibold text-foreground mb-2">
               Description (Optional)
             </label>
             <textarea
@@ -84,7 +84,7 @@ export default function AddTaskForm({ onSuccess }: AddTaskFormProps) {
               value={formData.description}
               onChange={handleInputChange}
               rows={3}
-              className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white transition duration-200"
+              className="w-full px-4 py-3 border border-input rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring bg-background text-foreground transition duration-fast"
               placeholder="Enter task description"
               aria-describedby="desc-help"
             />
@@ -98,14 +98,14 @@ export default function AddTaskForm({ onSuccess }: AddTaskFormProps) {
                 setIsExpanded(false);
                 setFormData({ title: '', description: '' });
               }}
-              className="px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors duration-200"
+              className="px-4 py-2.5 text-sm font-medium text-foreground bg-muted hover:bg-muted/80 rounded-lg transition-colors duration-fast"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={createTaskMutation.isPending}
-              className="px-4 py-2.5 text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded-lg shadow transition-all duration-200 disabled:opacity-50"
+              className="px-4 py-2.5 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg shadow transition-all duration-fast disabled:opacity-50"
             >
               {createTaskMutation.isPending ? (
                 <span className="flex items-center">
@@ -127,11 +127,11 @@ export default function AddTaskForm({ onSuccess }: AddTaskFormProps) {
     <div className="mb-6">
       <button
         onClick={() => setIsExpanded(true)}
-        className="w-full bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-800/50 hover:from-gray-100 hover:to-gray-200 dark:hover:from-gray-700 dark:hover:to-gray-700/50 border-2 border-dashed border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-2xl py-6 px-6 transition-all duration-300 hover:shadow-md min-h-[80px]"
+        className="w-full bg-muted hover:bg-muted/80 border-2 border-dashed border-border text-foreground rounded-lg py-6 px-6 transition-all duration-fast hover:shadow min-h-[80px]"
         aria-label="Add new task"
       >
         <div className="flex items-center justify-center space-x-3">
-          <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full flex items-center justify-center text-white font-bold">
+          <div className="w-10 h-10 bg-gradient-to-r from-primary to-accent rounded-full flex items-center justify-center text-white font-bold">
             +
           </div>
           <span className="text-lg font-medium">Add New Task</span>

@@ -4,7 +4,7 @@ export default function DashboardPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="mb-10">
-        <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">
+        <h1 className="text-4xl font-bold text-gray-900 dark:text-red-300 mb-2">
           Dashboard
         </h1>
         <p className="text-lg text-gray-600 dark:text-gray-300">

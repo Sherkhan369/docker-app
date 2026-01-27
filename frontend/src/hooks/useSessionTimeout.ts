@@ -61,7 +61,7 @@ export function useSessionTimeout(timeoutMinutes: number = 30, warningMinutes: n
   const handleTimeout = useCallback(() => {
     // Show final warning before logout
     alert('Your session has expired due to inactivity. You will be logged out.');
-    logout.mutate();
+    logout();
   }, [logout]);
 
   useEffect(() => {

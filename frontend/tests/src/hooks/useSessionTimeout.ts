@@ -4,7 +4,7 @@ import { useEffect, useRef, useCallback } from 'react';
 
 // [Task]: T039a
 // [From]: specs/001-fullstack-todo-auth/spec.md FR-013 (supports responsive UX by enforcing session rules)
-import { useAuth } from '@/lib/auth';
+import { useAuth } from '../../../src/lib/auth';
 
 /**
  * Hook for handling session timeout and user activity tracking.
@@ -61,7 +61,7 @@ export function useSessionTimeout(timeoutMinutes: number = 30, warningMinutes: n
   const handleTimeout = useCallback(() => {
     // Show final warning before logout
     alert('Your session has expired due to inactivity. You will be logged out.');
-    logout.mutate();
+    logout();
   }, [logout]);
 
   useEffect(() => {

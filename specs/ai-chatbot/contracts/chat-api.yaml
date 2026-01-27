@@ -1,0 +1,261 @@
+openapi: 3.0.3
+info:
+  title: AI Chatbot API
+  description: API for AI-powered chatbot that manages tasks using natural language
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+    description: Development server
+paths:
+  /api/v1/users/{user_id}/chat:
+    post:
+      summary: Send a message to the AI chatbot
+      description: Process natural language input and return AI response with task operations
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: The ID of the user sending the message (must match JWT token)
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+      responses:
+        '200':
+          description: Successful response from the AI chatbot
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatResponse'
+        '400':
+          description: Invalid input or malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Unauthorized - invalid or missing JWT token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '403':
+          description: Forbidden - user_id in path doesn't match JWT token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - BearerAuth: []
+  /api/v1/users/{user_id}/conversations:
+    get:
+      summary: List user's conversations
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: The ID of the user whose conversations to list (must match JWT token)
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: List of user's conversations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ConversationSummary'
+        '401':
+          description: Unauthorized - invalid or missing JWT token
+        '403':
+          description: Forbidden - user_id in path doesn't match JWT token
+      security:
+        - BearerAuth: []
+  /api/v1/users/{user_id}/conversations/{conversation_id}:
+    get:
+      summary: Get messages in a specific conversation
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: The ID of the user (must match JWT token)
+          schema:
+            type: string
+            format: uuid
+        - name: conversation_id
+          in: path
+          required: true
+          description: The ID of the conversation to retrieve
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Messages in the conversation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConversationDetail'
+        '401':
+          description: Unauthorized - invalid or missing JWT token
+        '403':
+          description: Forbidden - user_id in path doesn't match JWT token
+        '404':
+          description: Conversation not found
+      security:
+        - BearerAuth: []
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    ChatRequest:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
+          description: The user's message to the chatbot
+          example: "Add a task to buy groceries"
+        conversation_id:
+          type: string
+          format: uuid
+          description: Optional. ID of existing conversation to continue, or new conversation will be created
+          example: "123e4567-e89b-12d3-a456-426614174000"
+
+    ChatResponse:
+      type: object
+      required:
+        - response
+        - conversation_id
+      properties:
+        response:
+          type: string
+          description: The AI's response to the user
+          example: "I've created the task 'buy groceries' for you."
+        conversation_id:
+          type: string
+          format: uuid
+          description: The ID of the conversation
+          example: "123e4567-e89b-12d3-a456-426614174000"
+        task_operations:
+          type: array
+          items:
+            $ref: '#/components/schemas/TaskOperationResult'
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/Message'
+
+    TaskOperationResult:
+      type: object
+      properties:
+        operation:
+          type: string
+          description: The type of operation performed
+          enum: [create, read, update, delete, complete]
+        success:
+          type: boolean
+          description: Whether the operation was successful
+        task_id:
+          type: string
+          format: uuid
+          description: The ID of the task involved in the operation
+        message:
+          type: string
+          description: Additional information about the operation
+
+    Message:
+      type: object
+      required:
+        - id
+        - role
+        - content
+        - timestamp
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier for the message
+        role:
+          type: string
+          description: The role of the message sender
+          enum: [user, assistant, system]
+        content:
+          type: string
+          description: The content of the message
+        timestamp:
+          type: string
+          format: date-time
+          description: When the message was created
+
+    ConversationSummary:
+      type: object
+      required:
+        - id
+        - title
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier for the conversation
+        title:
+          type: string
+          description: Brief title for the conversation
+        created_at:
+          type: string
+          format: date-time
+          description: When the conversation was created
+        updated_at:
+          type: string
+          format: date-time
+          description: When the conversation was last updated
+
+    ConversationDetail:
+      type: object
+      required:
+        - id
+        - title
+        - messages
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier for the conversation
+        title:
+          type: string
+          description: Brief title for the conversation
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/Message'
+
+    ErrorResponse:
+      type: object
+      required:
+        - detail
+      properties:
+        detail:
+          type: string
+          description: Description of the error
+          example: "Invalid user credentials"

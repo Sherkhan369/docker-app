@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Menu, X, LayoutDashboard, ListTodo, PlusCircle, LogOut } from 'lucide-react';
 
 import { cn } from '@/styles/responsive';
-import { useAuth } from '@/lib/auth';
+import { useAuth } from '../../../src/lib/auth';
 
 // [Task]: T040
 // [From]: specs/001-fullstack-todo-auth/spec.md FR-013 (responsive UI) + FR-014 (navigation)
@@ -139,7 +139,7 @@ export default function MobileNav() {
 
             <button
               type="button"
-              onClick={() => logout.mutate()}
+              onClick={() => logout()}
               className="flex h-14 w-full items-center gap-4 rounded-xl px-4 text-base font-medium text-gray-700 transition-colors hover:bg-red-50 dark:text-gray-200 dark:hover:bg-red-900/20"
             >
               <LogOut className="h-5 w-5" />

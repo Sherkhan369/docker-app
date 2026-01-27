@@ -4,6 +4,7 @@ from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.middleware.httpsredirect import HTTPSRedirectMiddleware
 
 from src.api.api_router import api_router
+from src.api.chat_router import router as chat_router
 from src.config import settings
 
 app = FastAPI(
@@ -35,6 +36,9 @@ app.add_middleware(
 
 # Include API router
 app.include_router(api_router, prefix=settings.API_V1_STR)
+
+# Include chat router (the chat_router already has its own "/chat" prefix)
+app.include_router(chat_router, prefix=settings.API_V1_STR, tags=["chat"])
 
 @app.get("/")
 async def root():

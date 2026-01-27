@@ -49,21 +49,21 @@ export default function TaskList({ tasks, isLoading = false }: TaskListProps) {
 
   if (tasks.length === 0) {
     return (
-      <div className="text-center py-12">
-        <div className="mx-auto w-24 h-24 bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800 rounded-full flex items-center justify-center mb-6">
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-gray-400 dark:text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <div className="text-center py-16">
+        <div className="mx-auto w-32 h-32 bg-gradient-to-br from-primary/10 to-accent/10 rounded-xl flex items-center justify-center mb-6">
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
           </svg>
         </div>
-        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+        <h3 className="text-2xl font-semibold text-foreground mb-3">
           No tasks yet
         </h3>
-        <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-md mx-auto">
+        <p className="text-muted-foreground mb-8 max-w-md mx-auto text-base">
           Get started by creating your first task. You'll be able to track your progress and stay organized.
         </p>
         <Link
           href="/dashboard/tasks/new"
-          className="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-xl shadow-lg hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-xl"
+          className="inline-flex items-center px-7 py-4 bg-gradient-to-r from-primary to-accent text-white font-semibold rounded-lg shadow hover:shadow-lg transition-all duration-fast transform hover:-translate-y-0.5 active:scale-[0.98]"
         >
           Create your first task
           <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -76,15 +76,39 @@ export default function TaskList({ tasks, isLoading = false }: TaskListProps) {
 
   return (
     <div className="space-y-4">
-      {tasks.map((task) => (
-        <SwipeableTaskItem
-          key={task.id}
-          task={task}
-          onDelete={() => deleteMutation.mutate(task.id)}
-          onToggle={() => toggleMutation.mutate(task.id)}
-          isLoading={deleteMutation.isPending || toggleMutation.isPending}
-        />
-      ))}
+      {/* Pending tasks first */}
+      {tasks
+        .filter(task => !task.is_complete)
+        .map((task) => (
+          <SwipeableTaskItem
+            key={task.id}
+            task={task}
+            onDelete={() => deleteMutation.mutate(task.id)}
+            onToggle={() => toggleMutation.mutate(task.id)}
+            isLoading={deleteMutation.isPending || toggleMutation.isPending}
+          />
+        ))}
+
+      {/* Completed tasks section */}
+      {tasks.some(task => task.is_complete) && (
+        <div className="pt-6 mt-8 border-t border-border">
+          <div className="flex items-center mb-5">
+            <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">Completed</h3>
+            <div className="flex-grow border-t border-border ml-4"></div>
+          </div>
+          {tasks
+            .filter(task => task.is_complete)
+            .map((task) => (
+              <SwipeableTaskItem
+                key={task.id}
+                task={task}
+                onDelete={() => deleteMutation.mutate(task.id)}
+                onToggle={() => toggleMutation.mutate(task.id)}
+                isLoading={deleteMutation.isPending || toggleMutation.isPending}
+              />
+            ))}
+        </div>
+      )}
     </div>
   );
 }

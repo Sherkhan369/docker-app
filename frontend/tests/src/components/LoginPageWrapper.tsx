@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { authService } from '@/lib/auth';
+import { authService } from '../../../src/lib/auth';
 
 export default function LoginPageWrapper() {
   const router = useRouter();

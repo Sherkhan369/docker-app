@@ -176,7 +176,7 @@ export default function SwipeableTaskItem({ task, onDelete, onToggle, isLoading 
   return (
     <div
       ref={elementRef}
-      className={`relative overflow-hidden rounded-lg transition-all duration-200 ease-out ${isSwiped ? 'opacity-0 scale-95' : 'opacity-100'} ${task.is_complete ? 'bg-gray-50 dark:bg-gray-800/50' : 'bg-white dark:bg-gray-800'}`}
+      className={`relative overflow-hidden rounded-lg transition-all duration-fast ease-out ${isSwiped ? 'opacity-0 scale-95' : 'opacity-100'} ${task.is_complete ? 'bg-muted' : 'bg-card'}`}
       onTouchStart={handleTouchStart}
       onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
@@ -189,7 +189,7 @@ export default function SwipeableTaskItem({ task, onDelete, onToggle, isLoading 
       {/* Swipe hint for completion */}
       {!task.is_complete && (
         <div
-          className="swipe-hint absolute inset-y-0 right-0 w-16 bg-green-500 text-white flex items-center justify-center rounded-r-lg opacity-0 transition-opacity duration-200 z-0"
+          className="swipe-hint absolute inset-y-0 right-0 w-16 bg-emerald-500 text-white flex items-center justify-center rounded-r-lg opacity-0 transition-opacity duration-fast z-0"
           aria-hidden="true"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -53,7 +53,7 @@ export default function NewTaskPage() {
         <div className="flex items-center mb-2">
           <button
             onClick={handleCancel}
-            className="flex items-center text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors duration-200"
+            className="flex items-center text-sm font-medium text-muted-foreground hover:text-foreground transition-colors duration-fast"
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -61,20 +61,20 @@ export default function NewTaskPage() {
             Back to tasks
           </button>
         </div>
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+        <h1 className="text-3xl font-bold text-foreground">
           Create New Task
         </h1>
-        <p className="mt-2 text-gray-600 dark:text-gray-300">
+        <p className="mt-2 text-muted-foreground">
           Add a new todo item to your list
         </p>
       </div>
 
-      <div className="bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-800/50 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 p-6 sm:p-8">
+      <div className="bg-card rounded-lg shadow border border-border p-6 sm:p-8">
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label
               htmlFor="title"
-              className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"
+              className="block text-sm font-semibold text-foreground mb-2"
             >
               Task Title
             </label>
@@ -84,7 +84,7 @@ export default function NewTaskPage() {
               name="title"
               value={formData.title}
               onChange={handleInputChange}
-              className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white transition duration-200"
+              className="w-full px-4 py-3 border border-input rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring bg-background text-foreground transition duration-fast"
               placeholder="Enter task title"
               required
             />
@@ -93,7 +93,7 @@ export default function NewTaskPage() {
           <div>
             <label
               htmlFor="description"
-              className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2"
+              className="block text-sm font-semibold text-foreground mb-2"
             >
               Description (Optional)
             </label>
@@ -103,7 +103,7 @@ export default function NewTaskPage() {
               value={formData.description}
               onChange={handleInputChange}
               rows={4}
-              className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white transition duration-200"
+              className="w-full px-4 py-3 border border-input rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring bg-background text-foreground transition duration-fast"
               placeholder="Enter task description"
             />
           </div>
@@ -112,14 +112,14 @@ export default function NewTaskPage() {
             <button
               type="button"
               onClick={handleCancel}
-              className="px-6 py-3 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors duration-200"
+              className="px-6 py-3 text-sm font-medium text-foreground bg-muted hover:bg-muted/80 rounded-lg transition-colors duration-fast"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={createTaskMutation.isPending}
-              className="px-6 py-3 text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded-lg shadow transition-all duration-200 disabled:opacity-50"
+              className="px-6 py-3 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg shadow transition-all duration-fast disabled:opacity-50"
             >
               {createTaskMutation.isPending ? (
                 <span className="flex items-center">

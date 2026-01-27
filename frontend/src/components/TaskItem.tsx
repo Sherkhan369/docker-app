@@ -55,18 +55,18 @@ export default function TaskItem({ task, onDelete, onToggle, isLoading = false }
 
   return (
     <div
-      className={`rounded-xl p-5 transition-all duration-300 ${
+      className={`rounded-lg p-6 transition-all duration-fast ${
         task.is_complete
-          ? 'bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 border border-green-200 dark:border-green-800/50'
-          : 'bg-gradient-to-r from-white to-gray-50 dark:from-gray-800 dark:to-gray-800/50 border border-gray-200 dark:border-gray-700'
-      } shadow-sm hover:shadow-md`}
+          ? 'bg-emerald-50/50 dark:bg-emerald-900/10 border border-emerald-200 dark:border-emerald-800/40'
+          : 'bg-card border border-border'
+      } shadow hover:shadow-md transform hover:-translate-y-0.5`}
       role="article"
       aria-label={`Task: ${task.title}`}
     >
       {isEditing ? (
-        <form onSubmit={handleEditSubmit} className="space-y-4">
+        <form onSubmit={handleEditSubmit} className="space-y-5">
           <div>
-            <label htmlFor={`task-title-${task.id}`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            <label htmlFor={`task-title-${task.id}`} className="block text-sm font-medium text-foreground mb-2">
               Task Title
             </label>
             <input
@@ -74,13 +74,13 @@ export default function TaskItem({ task, onDelete, onToggle, isLoading = false }
               type="text"
               value={editData.title}
               onChange={(e) => setEditData({ ...editData, title: e.target.value })}
-              className="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white transition duration-200"
+              className="w-full px-4 py-3 rounded-lg border border-input focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring bg-background text-foreground transition duration-fast"
               autoFocus
               aria-label="Edit task title"
             />
           </div>
           <div>
-            <label htmlFor={`task-desc-${task.id}`} className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            <label htmlFor={`task-desc-${task.id}`} className="block text-sm font-medium text-foreground mb-2">
               Task Description
             </label>
             <textarea
@@ -88,7 +88,7 @@ export default function TaskItem({ task, onDelete, onToggle, isLoading = false }
               value={editData.description}
               onChange={(e) => setEditData({ ...editData, description: e.target.value })}
               rows={3}
-              className="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:text-white transition duration-200"
+              className="w-full px-4 py-3 rounded-lg border border-input focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring bg-background text-foreground transition duration-fast resize-none"
               placeholder="Description (optional)"
               aria-label="Edit task description"
             />
@@ -100,7 +100,7 @@ export default function TaskItem({ task, onDelete, onToggle, isLoading = false }
                 setIsEditing(false);
                 setEditData({ title: task.title, description: task.description || '' });
               }}
-              className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors duration-200"
+              className="px-5 py-2.5 text-sm font-medium text-foreground bg-muted hover:bg-muted/80 rounded-lg transition-colors duration-fast border border-border"
               aria-label="Cancel editing"
             >
               Cancel
@@ -108,7 +108,7 @@ export default function TaskItem({ task, onDelete, onToggle, isLoading = false }
             <button
               type="submit"
               disabled={updateTaskMutation.isPending}
-              className="px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 rounded-lg shadow transition-all duration-200 disabled:opacity-50"
+              className="px-5 py-2.5 text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 rounded-lg shadow transition-all duration-fast disabled:opacity-50 flex items-center"
               aria-label="Save changes"
             >
               {updateTaskMutation.isPending ? (
@@ -124,23 +124,23 @@ export default function TaskItem({ task, onDelete, onToggle, isLoading = false }
           </div>
         </form>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-4">
           <div className="flex items-start justify-between">
             <div className="flex items-start space-x-4 flex-1">
               <button
                 onClick={handleToggle}
                 disabled={isLoading}
-                className={`flex-shrink-0 w-6 h-6 rounded-full border-2 transition-all duration-200 flex items-center justify-center ${
+                className={`flex-shrink-0 w-8 h-8 rounded-lg border-2 transition-all duration-fast flex items-center justify-center transform hover:scale-110 ${
                   task.is_complete
-                    ? 'bg-gradient-to-r from-green-500 to-emerald-500 border-green-500 shadow-inner'
-                    : 'border-gray-400 dark:border-gray-500 hover:border-green-500 hover:shadow-md'
+                    ? 'bg-emerald-500 border-emerald-500 shadow-sm'
+                    : 'border-input hover:border-accent hover:shadow hover:bg-accent/10'
                 }`}
                 aria-label={task.is_complete ? 'Mark as incomplete' : 'Mark as complete'}
                 aria-checked={task.is_complete}
                 role="checkbox"
               >
                 {task.is_complete && (
-                  <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                  <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                   </svg>
                 )}
@@ -149,8 +149,8 @@ export default function TaskItem({ task, onDelete, onToggle, isLoading = false }
                 <h3
                   className={`text-lg font-semibold ${
                     task.is_complete
-                      ? 'text-gray-500 dark:text-gray-400 line-through'
-                      : 'text-gray-900 dark:text-white'
+                      ? 'text-muted-foreground line-through'
+                      : 'text-foreground'
                   }`}
                   id={`task-title-${task.id}`}
                 >
@@ -158,7 +158,7 @@ export default function TaskItem({ task, onDelete, onToggle, isLoading = false }
                 </h3>
                 {task.description && (
                   <p
-                    className={`mt-1 text-gray-600 dark:text-gray-400 ${
+                    className={`mt-2 text-muted-foreground ${
                       task.is_complete ? 'line-through' : ''
                     }`}
                     id={`task-desc-${task.id}`}
@@ -172,7 +172,7 @@ export default function TaskItem({ task, onDelete, onToggle, isLoading = false }
             <div className="flex items-center space-x-2">
               <time
                 dateTime={task.created_at}
-                className="text-xs text-gray-500 dark:text-gray-400 font-medium"
+                className="text-xs text-muted-foreground font-medium"
                 aria-label={`Created on ${new Date(task.created_at).toLocaleDateString()}`}
               >
                 {new Date(task.created_at).toLocaleDateString()}
@@ -180,7 +180,7 @@ export default function TaskItem({ task, onDelete, onToggle, isLoading = false }
               <button
                 onClick={() => setIsEditing(true)}
                 disabled={isLoading}
-                className="p-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-200 transition-colors rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 min-w-[36px] min-h-[36px] flex items-center justify-center"
+                className="p-3 text-muted-foreground hover:text-primary transition-colors rounded-lg hover:bg-primary/10 min-w-[44px] min-h-[44px] flex items-center justify-center transition-transform duration-fast hover:scale-110 active:scale-95"
                 aria-label="Edit task"
                 aria-describedby={`task-title-${task.id}`}
               >
@@ -191,7 +191,7 @@ export default function TaskItem({ task, onDelete, onToggle, isLoading = false }
               <button
                 onClick={handleDelete}
                 disabled={isLoading}
-                className="p-2 text-red-500 hover:text-red-600 dark:hover:text-red-400 transition-colors rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 min-w-[36px] min-h-[36px] flex items-center justify-center"
+                className="p-3 text-destructive hover:text-destructive/80 transition-colors rounded-lg hover:bg-destructive/10 min-w-[44px] min-h-[44px] flex items-center justify-center transition-transform duration-fast hover:scale-110 active:scale-95"
                 aria-label="Delete task"
                 aria-describedby={`task-title-${task.id}`}
               >
