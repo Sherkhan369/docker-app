@@ -3,7 +3,7 @@ import { CreateTaskData, Task, User, AuthResponse } from '@/types';
 // [Task]: T039a, T047
 // [From]: specs/001-fullstack-todo-auth/spec.md FR-004, FR-007 (task creation/edit flows), FR-016 (error handling)
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000';
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://sherkhanengr-todo-app.hf.space';
 
 class ApiService {
   private getToken(): string | null {

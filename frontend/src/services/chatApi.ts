@@ -45,13 +45,14 @@ class ChatApiService {
   private apiClient = axios.create();
 
   constructor() {
-    this.baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1';
+    this.baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://sherkhanengr-todo-app.hf.space/api/v1';
 
     // Add interceptors for authentication
     this.apiClient.interceptors.request.use(async (config) => {
       const session = await getSession();
-      if (session?.user?.accessToken) {
-        config.headers.Authorization = `Bearer ${session.user.accessToken}`;
+      const token = (session?.user as { accessToken?: string } | undefined)?.accessToken;
+      if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
       }
       return config;
     });
