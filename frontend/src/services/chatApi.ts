@@ -45,7 +45,7 @@ class ChatApiService {
   private apiClient = axios.create();
 
   constructor() {
-    this.baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://sherkhanengr-todo-app.hf.space/api/v1';
+    this.baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1';
 
     // Add interceptors for authentication
     this.apiClient.interceptors.request.use(async (config) => {
