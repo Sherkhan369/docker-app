@@ -5,15 +5,15 @@
 # Configuration for the frontend application
 frontend:
   # This will set the replicaset count for the frontend more information can be found here: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/
-  replicaCount: 1
+  replicaCount: 2
 
   # This sets the container image for the frontend more information can be found here: https://kubernetes.io/docs/concepts/containers/images/
   image:
-    repository: frontend
+    repository: todo-frontend
     # This sets the pull policy for images.
     pullPolicy: Never
     # Overrides the image tag whose default is the chart appVersion.
-    tag: "latest"
+    tag: "v1.0.0"
 
   # This is for setting Kubernetes Annotations to a Pod.
   # For more information checkout: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
@@ -36,7 +36,7 @@ frontend:
   # This is for setting up a service more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/
   service:
     # This sets the service type more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types
-    type: ClusterIP
+    type: NodePort
     # This sets the ports more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/#field-spec-ports
     port: 3000
 
@@ -59,17 +59,13 @@ frontend:
     # targetMemoryUtilizationPercentage: 80
 
   # Resources for the frontend container
-  resources: {}
-    # We usually recommend not to specify default resources and to leave this as a conscious
-    # choice for the user. This also increases chances charts run on environments with little
-    # resources, such as Minikube. If you do want to specify resources, uncomment the following
-    # lines, adjust them as necessary, and remove the curly braces after 'resources:'.
-    # limits:
-    #   cpu: 100m
-    #   memory: 128Mi
-    # requests:
-    #   cpu: 100m
-    #   memory: 128Mi
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 250m
+      memory: 256Mi
 
   # Additional volumes on the output Deployment definition.
   volumes: []
@@ -87,15 +83,15 @@ frontend:
 # Configuration for the backend application
 backend:
   # This will set the replicaset count for the backend more information can be found here: https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/
-  replicaCount: 1
+  replicaCount: 2
 
   # This sets the container image for the backend more information can be found here: https://kubernetes.io/docs/concepts/containers/images/
   image:
-    repository: backend
+    repository: todo-backend
     # This sets the pull policy for images.
     pullPolicy: Never
     # Overrides the image tag whose default is the chart appVersion.
-    tag: "latest"
+    tag: "v1.0.0"
 
   # This is for setting Kubernetes Annotations to a Pod.
   # For more information checkout: https://kubernetes.io/docs/concepts/overview/working-with-objects/annotations/
@@ -118,7 +114,7 @@ backend:
   # This is for setting up a service more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/
   service:
     # This sets the service type more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types
-    type: ClusterIP
+    type: NodePort
     # This sets the ports more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/#field-spec-ports
     port: 8000
 
@@ -127,18 +123,31 @@ backend:
     httpGet:
       path: /health
       port: http
+    initialDelaySeconds: 30
+    periodSeconds: 10
   readinessProbe:
     httpGet:
       path: /health
       port: http
+    initialDelaySeconds: 30
+    periodSeconds: 10
   env:
     - name: DATABASE_URL
-      value: "postgresql://user:password@postgres:5432/mydb"
-    - name: SECRET_KEY
-      valueFrom:
-        secretKeyRef:
-          name: backend-secrets
-          key: secret-key
+      value: "postgresql://user:password@host:5432/database"
+    - name: JWT_SECRET_KEY
+      value: "your-jwt-secret-key-here"
+    - name: GEMINI_API_KEY
+      value: "your-gemini-api-key-here"
+    - name: GEMINI_MODEL_NAME
+      value: "gemini-2.5-flash"
+    - name: GEMINI_BASE_URL
+      value: "https://generativelanguage.googleapis.com/v1beta/openai/"
+    - name: DEBUG
+      value: "true"
+    - name: ALLOWED_ORIGINS
+      value: "http://localhost:3000,http://127.0.0.1:3000"
+    - name: ALLOWED_HOSTS
+      value: '["*"]'
 
   # This section is for setting up autoscaling more information can be found here: https://kubernetes.io/docs/concepts/workloads/autoscaling/
   autoscaling:
@@ -149,17 +158,13 @@ backend:
     # targetMemoryUtilizationPercentage: 80
 
   # Resources for the backend container
-  resources: {}
-    # We usually recommend not to specify default resources and to leave this as a conscious
-    # choice for the user. This also increases chances charts run on environments with little
-    # resources, such as Minikube. If you do want to specify resources, uncomment the following
-    # lines, adjust them as necessary, and remove the curly braces after 'resources:'.
-    # limits:
-    #   cpu: 100m
-    #   memory: 128Mi
-    # requests:
-    #   cpu: 100m
-    #   memory: 128Mi
+  resources:
+    limits:
+      cpu: 500m
+      memory: 512Mi
+    requests:
+      cpu: 250m
+      memory: 256Mi
 
   # Additional volumes on the output Deployment definition.
   volumes: []

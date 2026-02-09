@@ -1,0 +1,50 @@
+# Kubernetes Deployment API Contract
+
+## Docker AI Agent (Gordon) Operations
+- **Containerize Frontend**
+  - Input: Path to frontend directory and natural language description
+  - Action: Generate Dockerfile and build image
+  - Output: Successfully built Docker image with proper tagging
+
+- **Containerize Backend**
+  - Input: Path to backend directory and natural language description
+  - Action: Generate Dockerfile and build image
+  - Output: Successfully built Docker image with proper tagging
+
+## Helm Chart Operations
+- **Create Helm Chart**
+  - Input: Application requirements and natural language description
+  - Action: Generate complete Helm chart structure
+  - Output: Helm chart directory with templates, values, Chart.yaml
+
+- **Configure Helm Values**
+  - Input: Image tags, resource requirements, and environment settings
+  - Action: Update values.yaml with deployment configuration
+  - Output: Configured values.yaml file for deployment
+
+## kubectl-ai Operations
+- **Deploy Application**
+  - Input: Helm chart and deployment configuration
+  - Action: Install/upgrade application to Kubernetes cluster
+  - Output: Running application in Kubernetes cluster
+
+- **Verify Deployment**
+  - Input: Deployment name and namespace
+  - Action: Check status of all resources in deployment
+  - Output: Status report of all Kubernetes resources
+
+- **Scale Application**
+  - Input: Desired replica count and application name
+  - Action: Update deployment to desired scale
+  - Output: Updated deployment with new replica count
+
+## kagent Operations
+- **Cluster Health Analysis**
+  - Input: Current cluster state and deployment
+  - Action: Analyze resource utilization and health
+  - Output: Health report with optimization recommendations
+
+- **Deployment Optimization**
+  - Input: Current deployment configuration and usage patterns
+  - Action: Suggest improvements to resource allocation
+  - Output: Optimized configuration recommendations
