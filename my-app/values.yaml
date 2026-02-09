@@ -133,11 +133,11 @@ backend:
     periodSeconds: 10
   env:
     - name: DATABASE_URL
-      value: "postgresql://neondb_owner:npg_40KWEPVYsnRC@ep-plain-rice-ahwmupap-pooler.c-3.us-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+      value: "postgresql://user:password@host:5432/database"
     - name: JWT_SECRET_KEY
-      value: "cf32b5c7ccced7582e7783655807c4b96d1cd57a9c30308fd9a2d3356eb33e42"
+      value: "your-jwt-secret-key-here"
     - name: GEMINI_API_KEY
-      value: "AIzaSyBmUF_Fur56XNU2lEznTJVmvgyJHSUoe0s"
+      value: "your-gemini-api-key-here"
     - name: GEMINI_MODEL_NAME
       value: "gemini-2.5-flash"
     - name: GEMINI_BASE_URL
